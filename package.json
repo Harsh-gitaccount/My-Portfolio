@@ -9,8 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/anek-devanagari": "^6.0.0",
-    "@fontsource-variable/anek-latin": "^6.0.3",
+    "@fontsource-variable/mona-sans": "^6.0.2",
     "lenis": "^1.3.32",
     "three": "^0.188.0"
   },

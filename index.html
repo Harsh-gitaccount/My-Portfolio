@@ -6,7 +6,7 @@
 <title>Harsh Kumar, full-stack developer and AI trainer</title>
 <meta name="description" content="Harsh Kumar is a full-stack developer and AI trainer in Bengaluru. He built mantraaq.com and argroupofinstitution.com, and the systems that run behind them.">
 <meta name="author" content="Harsh Kumar">
-<meta name="theme-color" content="#0d0f11">
+<meta name="theme-color" content="#0b0b0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Harsh Kumar, full-stack developer and AI trainer">
 <meta property="og:description" content="Websites for real businesses, and the systems that run behind them.">
@@ -16,12 +16,9 @@
 <link rel="stylesheet" href="/src/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Harsh Kumar","jobTitle":["Full-stack developer","AI Training & Evaluation Specialist"],"address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"url":"https://my-portfolio-harsh-80.vercel.app/","sameAs":["https://github.com/Harsh-gitaccount","https://linkedin.com/in/harsh-kumar-543915285"]}</script>
 </head>
-<body data-world="name">
-<a class="skip" href="#work">Skip to the work</a>
-<canvas id="stage" aria-hidden="true"></canvas>
+<body>
+<a class="skip" href="#about">Skip to experience</a>
 <div id="curtain" aria-hidden="true"></div>
-
-<div class="probe" aria-hidden="true"></div>
 <header>
   <a class="me" href="#top">Harsh Kumar</a>
   <nav aria-label="Main">
@@ -32,58 +29,88 @@
 </header>
 
 <main>
-  <section id="top" class="hero" aria-labelledby="name">
-    <div class="pin">
-      <h1 id="name">Harsh Kumar</h1>
+  <section id="top" class="hero" data-bg="#0b0b0c" aria-labelledby="name">
+    <div class="stage">
+      <h1 id="name"><span>Harsh</span> <span>Kumar</span></h1>
+      <canvas class="ring" aria-hidden="true"></canvas>
       <div class="intro">
-        <div>
-          <p class="role">Full-stack developer and&nbsp;AI&nbsp;trainer</p>
-          <p class="sub">I build MantraAQ’s online shop, and I test and review AI models. Based in Bengaluru.</p>
-        </div>
-        <p class="doors"><a class="go" href="#mantraaq">See MantraAQ</a> <a class="go line" href="#ar-group">See AR Group</a></p>
+        <p class="role">Full-stack developer and AI trainer in Bengaluru</p>
+        <p class="sub">I build MantraAQ’s online shop, and I test and review AI models.</p>
+      </div>
+      <a class="landing" href="https://mantraaq.com" target="_blank" rel="noopener" aria-label="Open mantraaq.com">
+        <picture><source media="(max-aspect-ratio: 85/100)" srcset="%BASE_URL%w/mantraaq-m.webp"><img src="%BASE_URL%w/mantraaq.webp" alt="The MantraAQ homepage: Singhara, from the wetlands to your kitchen" decoding="async"></picture>
+      </a>
+    </div>
+  </section>
+
+  <section id="mantraaq" class="case" data-bg="#3a0812" aria-labelledby="mq-title">
+    <div class="split">
+      <h2 id="mq-title">MantraAQ</h2>
+      <div>
+        <p class="big">An online shop for singhara, the water chestnut that grows on Bihar’s ponds. People buy atta, pasta and vermicelli here, made from what 200+ farmer families harvest.</p>
+        <a class="go" href="https://mantraaq.com" target="_blank" rel="noopener">Visit mantraaq.com</a>
       </div>
     </div>
   </section>
 
-  <section id="mantraaq" class="world pond" aria-labelledby="mq-title">
-    <div class="beat" data-in=".13" data-out=".52"><div class="pin">
+  <section class="shelf" data-bg="#3a0812" aria-labelledby="sh-title">
+    <div class="stage">
+      <div class="slot"><canvas class="packs" aria-hidden="true"></canvas></div>
       <div class="copy">
-        <h2 id="mq-title">MantraAQ</h2>
-        <p>An online shop for singhara, the water chestnut that grows on Bihar’s ponds. People buy atta, pasta and vermicelli here, made from what 200+ farmer families harvest.</p>
-        <a class="go" href="https://mantraaq.com" target="_blank" rel="noopener">Visit mantraaq.com</a>
+        <h3 id="sh-title">Everything past the Add button is custom</h3>
+        <ul class="ticks">
+          <li>Checkout with PayU and cash on delivery</li>
+          <li>Coupons, GST invoices and order tracking</li>
+          <li>A React admin for orders, customers and abandoned carts</li>
+          <li>Node, Express, Prisma and PostgreSQL behind it</li>
+        </ul>
       </div>
-    </div></div>
-    <div class="beat" data-in=".64" data-out=".85"><div class="pin">
-      <div class="copy">
-        <h3>Everything past the Add button is custom</h3>
-        <p>Checkout with PayU and cash on delivery, coupons, GST invoices, order tracking and wishlists. The team runs it from a React admin with orders, customers and abandoned carts.</p>
-        <p class="stack">Node, Express, Prisma, PostgreSQL, React</p>
-      </div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="bridge" aria-hidden="true"></section>
-
-  <section id="ar-group" class="world sky" aria-labelledby="ar-title">
-    <div class="beat" data-in=".12" data-out=".43"><div class="pin">
-      <div class="copy">
-        <h2 id="ar-title">AR Group of Institution</h2>
-        <p>An admission consultancy in Begusarai that does something rare: it publishes the full fee table of every college it works with.</p>
+  <section id="ar-group" class="case" data-bg="#14233f" aria-labelledby="ar-title">
+    <div class="split">
+      <h2 id="ar-title">AR Group of Institution</h2>
+      <div>
+        <p class="big">An admission consultancy in Begusarai that does something rare: it publishes the full fee table of every college it works with.</p>
         <a class="go" href="https://argroupofinstitution.com" target="_blank" rel="noopener">Visit argroupofinstitution.com</a>
       </div>
-    </div></div>
-    <div class="beat" data-in=".54" data-out=".78"><div class="pin">
-      <div class="copy">
-        <h3>Twenty colleges, side by side</h3>
-        <p>Students filter by state, stream and loan eligibility, then compare fees before they apply. ARIA, the site’s assistant, answers from a written rulebook first and asks Gemini only when that runs out.</p>
-        <p class="stack">Hand-written JavaScript, WebGL, Vercel Functions, Gemini</p>
-      </div>
-    </div></div>
+    </div>
+    <div class="tilt"><picture><source media="(max-aspect-ratio: 85/100)" srcset="%BASE_URL%w/ar-m.webp"><img src="%BASE_URL%w/ar.webp" width="1800" height="1125" alt="The AR Group homepage: Aapka sapna, hamari zimmedari" loading="lazy" decoding="async"></picture></div>
   </section>
 
-  <section class="bridge last" aria-hidden="true"></section>
+  <section class="strip" data-bg="#14233f" aria-labelledby="st-title">
+    <div class="stage">
+      <div class="split">
+        <h3 id="st-title">Twenty colleges, side by side</h3>
+        <p>Students filter by state, stream and loan eligibility, then compare fees before they apply. ARIA, the site’s assistant, answers from a written rulebook first and asks Gemini only when that runs out.</p>
+      </div>
+      <div class="arc"><ul>
+          <li><img src="%BASE_URL%c/1.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/2.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/3.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/4.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/5.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/6.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/7.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/8.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/9.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/10.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/11.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/12.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/13.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/14.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/15.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/16.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/17.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/18.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/19.webp" width="560" height="420" alt="" decoding="async"></li>
+          <li><img src="%BASE_URL%c/20.webp" width="560" height="420" alt="" decoding="async"></li>
+      </ul></div>
+    </div>
+  </section>
 
-  <section id="about" class="read" aria-labelledby="about-title">
+  <section id="about" class="read" data-bg="#0b0b0c" aria-labelledby="about-title">
     <h2 id="about-title">About</h2>
     <p class="lead">I started on the server side with Java and Spring Boot. Now I build whole products, from the database to the last tap on a phone, and I help train and evaluate AI models.</p>
 
@@ -139,20 +166,22 @@
     </ol>
   </section>
 
-  <section id="work" class="read" aria-labelledby="work-title">
+  <section id="work" class="read" data-bg="#0b0b0c" aria-labelledby="work-title">
     <h2 id="work-title">More projects</h2>
+    <div class="cards">
+      <a href="https://github.com/Harsh-gitaccount/fizzix" target="_blank" rel="noopener"><span class="pic"><img src="%BASE_URL%w/fizzix.webp" width="1600" height="1000" alt="Fizzix projectile simulation" loading="lazy"></span><h3>Fizzix</h3><p>Physics lessons you can touch. Launch a projectile, drag the angle, watch the equations answer. Next.js and three.js.</p></a>
+      <a href="https://github.com/Harsh-gitaccount/mathviz3d" target="_blank" rel="noopener"><span class="pic"><img src="%BASE_URL%w/mathviz.webp" width="1600" height="1000" alt="MathViz 3D sphere volume derivation" loading="lazy"></span><h3>MathViz 3D</h3><p>See why a sphere’s volume is four-thirds pi r cubed, one slice at a time. Installs on a phone.</p></a>
+    </div>
     <ul class="list">
-      <li><a href="https://github.com/Harsh-gitaccount/fizzix" target="_blank" rel="noopener"><span class="t">Fizzix</span><span class="d">Physics lessons you can touch. Launch a projectile, drag the angle, watch the equations answer. Next.js and three.js.</span></a></li>
-      <li><a href="https://github.com/Harsh-gitaccount/talent-scout-agent" target="_blank" rel="noopener"><span class="t">Talent Scout</span><span class="d">Two AI agents act out a job negotiation to tell a recruiter who is truly interested. React, Node and Llama 3.1.</span></a></li>
-      <li><a href="https://github.com/Harsh-gitaccount/LibreChat" target="_blank" rel="noopener"><span class="t">LibreChat</span><span class="d">Contacts the model can look up by itself, a search plugin, and MongoDB indexes that keep full-text search fast.</span></a></li>
-      <li><span class="row"><span class="t">ReachOut</span><span class="d">In progress. Voice campaigns that call customers through Twilio, queued with Bull and Redis, charted live.</span></span></li>
-      <li><a href="https://github.com/Harsh-gitaccount/mathviz3d" target="_blank" rel="noopener"><span class="t">MathViz 3D</span><span class="d">See why a sphere’s volume is four-thirds pi r cubed, one slice at a time. Installs on a phone.</span></a></li>
-      <li><a href="https://github.com/Harsh-gitaccount/ecommerce-api" target="_blank" rel="noopener"><span class="t">Shop API</span><span class="d">Products, carts, orders and roles behind JWT login. Java 17, Spring Boot and MySQL.</span></a></li>
+      <li><a href="https://github.com/Harsh-gitaccount/talent-scout-agent" target="_blank" rel="noopener"><h3>Talent Scout</h3><p>Two AI agents act out a job negotiation to tell a recruiter who is truly interested. React, Node and Llama 3.1.</p></a></li>
+      <li><a href="https://github.com/Harsh-gitaccount/LibreChat" target="_blank" rel="noopener"><h3>LibreChat</h3><p>Contacts the model can look up by itself, a search plugin, and MongoDB indexes that keep full-text search fast.</p></a></li>
+      <li><div><h3>ReachOut</h3><p>In progress. Voice campaigns that call customers through Twilio, queued with Bull and Redis, charted live.</p></div></li>
+      <li><a href="https://github.com/Harsh-gitaccount/ecommerce-api" target="_blank" rel="noopener"><h3>Shop API</h3><p>Products, carts, orders and roles behind JWT login. Java 17, Spring Boot and MySQL.</p></a></li>
     </ul>
     <p class="more"><a href="https://github.com/Harsh-gitaccount" target="_blank" rel="noopener">Everything else is on GitHub</a></p>
   </section>
 
-  <section id="contact" class="read" aria-labelledby="contact-title">
+  <section id="contact" class="read" data-bg="#0b0b0c" aria-labelledby="contact-title">
     <h2 id="contact-title">Tell me what you need built</h2>
     <div class="reach">
       <form id="form" action="https://formspree.io/f/mblkanvp" method="POST">
@@ -170,7 +199,6 @@
       </ul>
     </div>
   </section>
-  <section id="end" class="end" aria-hidden="true"></section>
 </main>
 <script type="module" src="/src/main.js"></script>
 </body>
