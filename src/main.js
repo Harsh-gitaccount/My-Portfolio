@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import Lenis from 'lenis'
-import { nameWorld, pondWorld, skyWorld, MARIGOLD } from './worlds.js'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { nameWorld, pondWorld, skyWorld, NIGHT } from './worlds.js'
 import { Portal } from './portal.js'
 import { rail } from './path.js'
 
@@ -13,10 +14,10 @@ const clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep
 /* ---------------------------------------------------------------- document */
 
 const lenis = calm || touch ? null : new Lenis({ lerp: 0.11, wheelMultiplier: 0.95 })
-const marks = { top: $('#top'), pond: $('#mantraaq'), b1: $$('.bridge')[0], sky: $('#ar-group'), b2: $$('.bridge')[1], work: $('#work'), end: $('#end') }
-let Y = {}, vh = innerHeight
+const marks = { top: $('#top'), pond: $('#mantraaq'), b1: $$('.bridge')[0], sky: $('#ar-group'), b2: $$('.bridge')[1], work: $('#about'), end: $('#end') }
+let Y = {}, vh = innerHeight, vw = innerWidth
 function measure() {
-  vh = innerHeight
+  vh = innerHeight; vw = innerWidth
   for (const k in marks) Y[k] = marks[k].getBoundingClientRect().top + scrollY
   Y.max = document.documentElement.scrollHeight - vh
 }
@@ -63,7 +64,7 @@ function widenRows() {
     const b = r.li.getBoundingClientRect()
     if (b.bottom < -80 || b.top > vh + 80) continue
     const d = Math.abs((b.top + b.bottom) / 2 - vh * 0.48) / b.height
-    const goal = hovered ? (hovered === r ? 125 : 75) : 75 + 50 * clamp(1 - d * 0.75, 0, 1)
+    const goal = hovered ? (hovered === r ? 120 : 75) : 75 + 45 * clamp(1 - d * 0.75, 0, 1)
     r.w += (goal - r.w) * (calm ? 1 : 0.16)
     const s = r.w.toFixed(1)
     if (s !== r.s) { r.s = s; r.t.style.setProperty('--w', s + '%') }
@@ -88,10 +89,11 @@ form.addEventListener('submit', async (e) => {
 })
 
 const navLinks = $$('nav a')
-new IntersectionObserver((es) => es.forEach((e) => {
+const seen = new IntersectionObserver((es) => es.forEach((e) => {
   const l = navLinks.find((a) => a.hash === '#' + e.target.id)
-  if (e.isIntersecting) l?.setAttribute('aria-current', 'true'); else l?.removeAttribute('aria-current')
-}), { rootMargin: '-45% 0px -45%' }).observe($('#work'))
+  if (e.isIntersecting) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current')
+}), { rootMargin: '-45% 0px -45%' })
+for (const id of ['#about', '#work', '#contact']) seen.observe($(id))
 
 /* ------------------------------------------------------------------- stage */
 
@@ -108,12 +110,14 @@ function start() {
   let dpr = Math.min(devicePixelRatio, lite ? 1.75 : 2)
   const loader = new THREE.TextureLoader()
   const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 400)
-  const nameMat = () => new THREE.MeshStandardMaterial({ color: MARIGOLD, roughness: 0.7, emissive: MARIGOLD, emissiveIntensity: 0.28 })
+  const pm = new THREE.PMREMGenerator(renderer)
+  const env = pm.fromScene(new RoomEnvironment(), 0.03).texture
+  const nameMat = () => new THREE.MeshPhysicalMaterial({ color: '#c9c3ba', roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, envMap: env, envMapIntensity: 0.34 })
 
   let W, portrait = null, rails
 
   function build() {
-    const o = { loader, renderer, portrait, lite, nameMat }
+    const o = { loader, renderer, portrait, lite, nameMat, env }
     const name = nameWorld(o), pond = pondWorld(o), sky = skyWorld(o)
     const H = name.harsh.capH
     const dH = name.harsh.door, dK = name.kumar.door
@@ -134,78 +138,88 @@ function start() {
     }
     const a = link(name, dH, pond, P1, new THREE.Vector3(0, eye, 0), '#0c2c24')
     const c = link(name, dK, sky, P3, new THREE.Vector3(0, 0, 0), '#8fbce2')
-    const b = link(pond, pond.door.door, name, exitPond, out1, MARIGOLD)
-    const d = link(sky, sky.door.door, name, exitSky, out2, MARIGOLD)
+    const b = link(pond, pond.door.door, name, exitPond, out1, NIGHT)
+    const d = link(sky, sky.door.door, name, exitSky, out2, NIGHT)
     return { name, pond, sky, a, b, c, d, P1, P3, out1, out2, exitPond, exitSky, eye, H }
   }
   const metricsEye = (H) => H * 0.27
 
-  // pose = [x, y, z, lookX, lookY, lookZ, fov, shiftX, shiftY]; shift moves the picture to make room for words
+  // pose = [x, y, z, lookX, lookY, lookZ, fov, shiftX, shiftY]
+  // Every resting view is fitted to the space the words leave free, measured from the page itself.
+  const H0 = () => canvas.clientHeight
+  function free(el) {
+    const h = $('.probe').offsetHeight, head = 62, box = el.offsetHeight
+    if (portrait) return { x: 0, y: head, w: vw, h: Math.max(150, h - box - parseFloat(getComputedStyle(el.parentElement).paddingBottom) - head - 14) }
+    return null
+  }
+  function frameIn(w, h, fov, r) {
+    const V = H0(), tan = Math.tan((fov * Math.PI) / 360)
+    const d = Math.max((w * vw) / (2 * tan * (vw / V) * r.w), (h * V) / (2 * tan * r.h))
+    return { d, sx: (r.x + r.w / 2) / vw - 0.5, sy: 0.5 - (r.y + r.h / 2) / V }
+  }
+
   function lay() {
-    const { name, P1, P3, out1, out2, exitPond, exitSky, eye, H } = W
-    const asp = innerWidth / innerHeight
-    const fov = portrait ? 46 : 34
-    const fit = (w, f = fov) => w / (2 * Math.tan((f * Math.PI) / 360) * asp)
+    const { name, pond, sky, P1, P3, out1, out2, exitPond, exitSky, eye, H } = W
+    const V = H0()
     const top = name.step + H
-    const d0 = Math.max(fit(name.width + (portrait ? 0.7 : 2.8)), top * 1.9)
-    const ahead = (p, z = 12) => [p[0], p[1], p[2] - z]
     const q = (p, l, f, sx = 0, sy = 0) => [...p, ...l, f, sx, sy]
-    const fwd = (p, f, sx = 0, sy = 0) => q(p, ahead(p), f, sx, sy)
-    const hero = portrait
-      ? q([-3.2, 8.4, d0 + 1], [0, top * 0.5, 0], fov, 0, 0.055)
-      : q([-d0 * 0.2, top * 0.86, d0 * 0.985], [-0.5, top * 0.475, 0], fov, 0, 0.065)
-    const heroB = portrait ? q([2.6, 9.6, d0], [0, top * 0.5, 0], fov, 0, 0.055) : q([d0 * 0.1, top * 1.02, d0 * 0.95], [0, top * 0.5, 0], fov, 0, 0.05)
+    const fwd = (p, f, sx = 0, sy = 0) => q(p, [p[0], p[1], p[2] - 12], f, sx, sy)
+    const copies = $$('.copy')
+    const hr = portrait ? free(intro) : { x: vw * 0.05, y: 70, w: vw * 0.9, h: V * 0.69 }
+    const fov = portrait ? 40 : 32
+    const n = frameIn(name.width + (portrait ? 1.1 : 1.5), top + (portrait ? 1.4 : 1), fov, hr)
+    n.d += 2.2
+    const look = [0, top * 0.48, 0]
+    const hero = q([-n.d * (portrait ? 0.16 : 0.2), top * 0.66, n.d * 0.98], look, fov, n.sx, n.sy)
+    const heroB = q([n.d * 0.14, top * 0.8, n.d * 0.93], look, fov, n.sx, n.sy)
 
-    const sx = portrait ? 0 : 0.17
-    const slab = -30
-    const ds = fit(portrait ? 11.4 : 17, portrait ? 50 : 40)
-    const c0 = [0, eye, 0]
-    const pf = portrait ? 50 : 40
+    const side = { x: vw * 0.4, y: 74, w: vw * 0.57, h: V - 130 }
+    const pf = portrait ? 44 : 40
+    const fit = (i, w, h) => frameIn(w, h, pf, portrait ? free(copies[i]) : side)
+    const A = fit(0, pond.slab.w + 0.7, pond.slab.h + (portrait ? 0.7 : 1.2)), B = fit(1, portrait ? 6.9 : 8.6, portrait ? 4 : 4.8)
+    const C = fit(2, sky.slab.w + (portrait ? 0.8 : 1.6), sky.slab.h + 1.6), D = fit(3, sky.slab.w + (portrait ? 0.8 : 1.6), sky.slab.h + 1.6)
+    const cy = pond.slab.h / 2 + 0.35
 
-    const s0 = [0, 0, 0]
-    const d1 = fit(portrait ? 11.2 : 17.5, pf)
-    const mid = portrait ? -0.17 : 0
+    const last = frameIn(name.width + 1.6, top + 1.4, fov, portrait ? { x: 0, y: 62, w: vw, h: V * 0.72 } : { x: vw * 0.06, y: 70, w: vw * 0.88, h: V * 0.8 })
+    last.d += 2.2
 
     rails = {
       hero: rail([
-        [0, hero], [0.38, heroB],
-        [0.82, fwd([P1.x, P1.y, portrait ? 11 : 8], 42)],
+        [0, hero], [0.4, heroB],
+        [0.82, fwd([P1.x, P1.y, portrait ? 9 : 8], 42)],
         [1, fwd([P1.x, P1.y, P1.z], 50)],
       ]),
       pond: rail([
-        [0, fwd(c0, 50)],
-        [0.16, fwd([0, 3.1, slab + ds + 2.5], pf, sx, mid)],
-        [0.34, fwd([0, 3.25, slab + ds], pf, sx, mid)],
-        [0.54, fwd([0, 3.1, slab + ds - 1], pf, sx, mid)],
-        [0.68, fwd([0, 2.5, portrait ? -35.5 : -35], pf, portrait ? 0 : 0.2, portrait ? -0.16 : 0)],
-        [0.84, fwd([0, 2.3, -36.5], pf, portrait ? 0 : 0.2, portrait ? -0.15 : 0)],
+        [0, fwd([0, eye, 0], 50)],
+        [0.16, fwd([0, cy, -30 + A.d + 2], pf, A.sx, A.sy)],
+        [0.5, fwd([0, cy, -30 + A.d], pf, A.sx, A.sy)],
+        [0.66, fwd([0, 1.95, -47 + B.d + 1.6], pf, B.sx, B.sy)],
+        [0.84, fwd([0, 1.9, -47 + B.d + 0.4], pf, B.sx, B.sy)],
         [0.95, fwd([0, eye, -60], 46)],
         [1, fwd([0, eye, exitPond.z], 50)],
       ]),
       back: rail([
         [0, fwd([out1.x, out1.y, out1.z], 50)],
-        [0.34, portrait ? q([-7, 3.4, 20], [1, 5.2, 0], 52) : q([-19, 2.7, 13], [-4, 4.7, 0], 46)],
+        [0.34, portrait ? q([-9, 4.2, 27], [0, 5.6, 0], 46) : q([-20, 3.2, 15], [-3, 4.6, 0], 44)],
         [0.72, q([P3.x - 1.2, P3.y + 0.6, 12], [P3.x, P3.y + 0.2, 0], 44)],
         [1, fwd([P3.x, P3.y, P3.z], 50)],
       ]),
       sky: rail([
-        [0, fwd(s0, 50)],
-        [0.15, fwd([0, 0, -34 + d1 + 3], pf, sx, mid)],
-        [0.42, fwd([0, 0, -34 + d1], pf, sx, mid)],
-        [0.60, fwd([0, 0, -60 + d1 + 1], pf, sx, mid)],
-        [0.76, fwd([0, 0, -60 + d1 - 0.5], pf, sx, mid)],
+        [0, fwd([0, 0, 0], 50)],
+        [0.15, fwd([0, 0, -34 + C.d + 2], pf, C.sx, C.sy)],
+        [0.42, fwd([0, 0, -34 + C.d], pf, C.sx, C.sy)],
+        [0.58, fwd([0, 0, -60 + D.d + 1], pf, D.sx, D.sy)],
+        [0.77, fwd([0, 0, -60 + D.d], pf, D.sx, D.sy)],
         [0.92, fwd([0, 0, -72], 46)],
         [1, fwd([0, 0, exitSky.z], 50)],
       ]),
       out: rail([
         [0, fwd([out2.x, out2.y, out2.z], 50)],
-        [0.45, q([out2.x, out2.y + 3, out2.z + 2], [0, 3, 2], 42)],
-        [1, q([out2.x, 26, 46], [out2.x, 0, 40.5], 40)],
+        [1, q([last.d * 0.2, top * 0.95, last.d * 1.05], look, fov, last.sx, last.sy)],
       ]),
       end: rail([
-        [0, q([out2.x, 26, 46], [out2.x, 0, 40.5], 40)],
-        [0.35, q([portrait ? 3 : 10, 13, d0 * 1.1], [0, 1, 8], fov)],
-        [1, portrait ? q([2.6, 9.5, d0 * 1.04], [0, top * 0.44, 0], fov, 0, 0.05) : q([d0 * 0.24, top * 0.95, d0 * 1.0], [0.4, top * 0.3, 0], fov)],
+        [0, q([-last.d * 0.34, top * 1.1, last.d * 1.1], look, fov, last.sx, last.sy)],
+        [1, q([last.d * 0.1, top * 0.55, last.d * 0.98], look, fov, last.sx, last.sy)],
       ]),
     }
   }
@@ -217,8 +231,8 @@ function start() {
     if (y < Y.b1) return seg('pond', Y.pond, Y.b1)
     if (y < Y.sky) return seg('back', Y.b1, Y.sky)
     if (y < Y.b2) return seg('sky', Y.sky, Y.b2)
-    if (y < Y.work) return seg('out', Y.b2, Y.b2 + (Y.work - Y.b2) * 0.72)
-    return seg('end', Y.end - vh * 0.22, Y.max)
+    if (y < Y.work) return seg('out', Y.b2, Y.work)
+    return seg('end', Y.end - vh, Y.max)
   }
   const worldOf = { hero: 'name', back: 'name', out: 'name', end: 'name', pond: 'pond', sky: 'sky' }
 
@@ -228,10 +242,11 @@ function start() {
     if (p !== portrait) { portrait = p; W = build() }
     // on phones the address bar changes innerHeight while scrolling; only width or big jumps count
     renderer.setPixelRatio(dpr)
-    renderer.setSize(innerWidth, innerHeight, false)
-    camera.aspect = innerWidth / innerHeight
-    pw = Math.floor(innerWidth * dpr); ph = Math.floor(innerHeight * dpr)
     measure()
+    const V = H0()
+    renderer.setSize(vw, V, false)
+    camera.aspect = vw / V
+    pw = Math.floor(vw * dpr); ph = Math.floor(V * dpr)
     lay()
     still = 0
   }
@@ -240,11 +255,11 @@ function start() {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hit = new THREE.Vector3(), surface = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)
   let lastRip = 0
   addEventListener('pointermove', (e) => {
-    ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = (e.clientY / innerHeight) * 2 - 1; ptr.on = true; still = 0
+    ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = (e.clientY / H0()) * 2 - 1; ptr.on = true; still = 0
   }, { passive: true })
 
   const pick = (e) => {
-    ndc.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2)
+    ndc.set((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / H0()) * 2)
     ray.setFromCamera(ndc, camera)
   }
   addEventListener('click', (e) => {
@@ -258,10 +273,7 @@ function start() {
     still = 0
   })
 
-  // Morning visitors get a sun from the left, evening visitors from the right.
-  const hour = new Date().getHours() + new Date().getMinutes() / 60
-  const homeSun = (hour < 13 ? -1 : 1) * (0.45 + Math.min(1, Math.abs(hour - 13) / 7) * 0.4)
-  const sunAt = { a: homeSun, h: 30 }
+  const sunAt = { a: -0.55, h: 24 }
 
   let cur = 'name', lettersInView = true, still = 0, t = 0, last = performance.now(), slow = 0, frames = 0
   const pose = { q: new THREE.Quaternion(), look: new THREE.Vector3(), m: new THREE.Matrix4() }
@@ -279,7 +291,7 @@ function start() {
     clearTimeout(rt); rt = setTimeout(() => { resize(); W.w = innerWidth }, 80)
   })
   W.w = innerWidth
-  document.fonts?.ready.then(measure)
+  document.fonts?.ready.then(resize)
   new ResizeObserver(measure).observe($('main'))
 
   function frame(now) {
@@ -296,7 +308,7 @@ function start() {
 
     let [seg, u] = locate(T)
     if (calm) {  // no travelling: show each scene at rest
-      const rest = { hero: [0], pond: [0.34, 0.8], back: [0.34], sky: [0.4, 0.72], out: [1], end: [0, 1] }[seg]
+      const rest = { hero: [0], pond: [0.4, 0.8], back: [0.34], sky: [0.38, 0.72], out: [1], end: [1] }[seg]
       u = rest.reduce((a, b) => (Math.abs(b - u) < Math.abs(a - u) ? b : a))
     }
     cur = worldOf[seg]
@@ -306,12 +318,14 @@ function start() {
       const on = id === b.world && u >= b.a && u <= b.b
       if (on !== b.on) { b.on = on; b.el.classList.toggle('on', on) }
     }
+    // the bar steps aside while the camera is inside a letter
+    $('header').classList.toggle('gone', (seg === 'hero' && u > 0.66 && u < 1) || (seg === 'back' && u > 0.55 && u < 1))
     intro.classList.toggle('gone', seg !== 'hero' || u > 0.34)
 
     // While the plain yellow page is being read there is nothing to draw.
-    const reading = (seg === 'out' && u >= 1) || (seg === 'end' && u <= 0)
+    const reading = T >= Y.work && T <= Y.end - vh
     lettersInView = !reading
-    document.body.toggleAttribute('data-reading', reading)
+    document.body.toggleAttribute('data-reading', T >= Y.work - 8 && T < Y.end - 56)
     if (reading) { if (still++ > 3) return } else still = 0
 
     ptr.sx += ((ptr.on ? ptr.x : 0) - ptr.sx) * Math.min(1, dt * 4)
@@ -337,12 +351,9 @@ function start() {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
     camera.updateMatrixWorld()
 
-    // the sun: pointer on desktop, slow drift on phones, low and late by the end
-    const drift = Math.sin((now - born) / 4200) * 0.38
-    let az = touch || !ptr.on ? homeSun + drift : homeSun * 0.35 + ptr.sx * 1.2, hi = 22 - (touch ? 0 : ptr.sy * 7)
-    if (seg === 'back' || cur === 'pond') { az = 1.0 - u * 0.3; hi = 19 }
-    if (seg === 'out' || cur === 'sky') { az = -0.9; hi = 15 }
-    if (seg === 'end') { az = -0.95 + (touch ? drift * 0.5 : ptr.sx * 0.4); hi = 11 }
+    // the key light follows the pointer; on phones it sweeps slowly by itself
+    const drift = Math.sin((now - born) / 3800) * 0.5
+    const az = touch || !ptr.on ? -0.55 + drift : -0.3 + ptr.sx * 0.95, hi = 24 - (touch ? 0 : ptr.sy * 9)
     const sp = Math.min(1, dt * 3.2)
     sunAt.a += (az - sunAt.a) * sp; sunAt.h += (hi - sunAt.h) * sp
     W.name.setSun(sunAt.a, sunAt.h)

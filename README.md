@@ -20,7 +20,7 @@ Vercel reads `vercel.json`, so pushing to the production branch is enough to dep
 | --- | --- |
 | `index.html` | All the words: projects, education, tools, contact |
 | `src/style.css` | Type, colour and layout |
-| `src/main.js` | Scroll timeline, camera positions, sun, form, page transitions |
+| `src/main.js` | Scroll timeline, camera positions, light, form, page transitions |
 | `src/worlds.js` | The three scenes: the name, the pond, the sky |
 | `src/portal.js` | Renders one scene inside a doorway of another |
 | `src/name.js`, `src/glyphs.js` | The letters and the redrawn A |

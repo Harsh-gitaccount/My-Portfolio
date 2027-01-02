@@ -10,7 +10,7 @@ function letterGeometry(path, sx, sy, depth) {
   const shapes = svg.paths.flatMap((p) => p.toShapes())
   const geo = new THREE.ExtrudeGeometry(shapes, {
     depth, curveSegments: 10, bevelEnabled: true,
-    bevelThickness: 0.035, bevelSize: 0.035 / sx, bevelOffset: -0.035 / sx, bevelSegments: 2,
+    bevelThickness: 0.07, bevelSize: 0.07 / sx, bevelOffset: -0.07 / sx, bevelSegments: 4,
   })
   geo.scale(sx, sy, 1)
   // SVGLoader assumes y-down winding, our outlines are y-up; flip if the faces came out inverted
@@ -52,6 +52,7 @@ export function buildWord(word, portrait, material) {
       const d = m.set.door
       door = {
         geometry: doorGeometry(d, m.sx, m.sy),
+        index: letters.length - 1,
         letter: mesh,
         x: x + ((d[0] + d[3]) / 2) * m.sx,
         h: d[4] * m.sy,

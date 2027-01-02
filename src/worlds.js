@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { buildWord, metrics } from './name.js'
 
-export const MARIGOLD = '#f6b221'
+export const NIGHT = '#0d0f11'
 const base = import.meta.env.BASE_URL
 const rand = ((s) => () => ((s = (s * 16807) % 2147483647) / 2147483647))(2027)
 
@@ -26,56 +26,80 @@ function dome(fragment, uniforms = {}) {
 
 /* ------------------------------------------------------------------ the name */
 
-export function nameWorld({ portrait, lite }) {
+export function nameWorld({ portrait, lite, env, nameMat }) {
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color(MARIGOLD)
-  const mat = new THREE.MeshLambertMaterial({ color: MARIGOLD })
+  scene.background = new THREE.Color(NIGHT)
+  scene.environment = env
+  scene.environmentIntensity = 0.22
+  const mat = nameMat()
+  const dark = new THREE.MeshStandardMaterial({ color: '#1b1f23', roughness: 0.55, metalness: 0 })
   const m = metrics(portrait)
   const step = m.capH + 0.45
-
   const harsh = buildWord('HARSH', portrait, mat)
   const kumar = buildWord('KUMAR', portrait, mat)
   harsh.group.position.set(0, step, -3.4)
-  scene.add(harsh.group, kumar.group)
-
-  const width = Math.max(harsh.total, kumar.total) + 1.6
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(width, step, 4.6), mat)
+  const width = Math.max(harsh.total, kumar.total) + 1.2
+  const plinth = new THREE.Mesh(new RoundedBoxGeometry(width, step, 4.6, 3, 0.07), dark)
   plinth.position.set(0, step / 2, -2.9)
   plinth.castShadow = plinth.receiveShadow = true
-  scene.add(plinth)
+  scene.add(harsh.group, kumar.group, plinth)
 
-  // The floor only draws shadows, so lit ground is exactly the page colour and has no horizon.
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ color: '#a34a08', opacity: 0.62 }))
+  // polished floor: a mirrored copy of the set under a dark, nearly opaque sheet
+  const under = new THREE.Group()
+  under.scale.y = -1
+  const mk = kumar.group.clone(), mh = harsh.group.clone()
+  const glow = (door, parent, color) => {
+    const g = new THREE.Mesh(door.geometry, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }))
+    g.position.set(parent.children[door.index].position.x, 0, 0.02)
+    parent.add(g)
+  }
+  glow(kumar.door, mk, '#9cc6ea')
+  under.add(mk, mh, plinth.clone())
+  under.traverse((o) => { o.castShadow = o.receiveShadow = false })
+  scene.add(under)
+  const disc = new THREE.RingGeometry(0, 62, 64, 24)
+  const pos = disc.attributes.position, col = new Float32Array(pos.count * 4)
+  for (let i = 0; i < pos.count; i++) {
+    const r = Math.hypot(pos.getX(i), pos.getY(i)) / 62
+    col.set([1, 1, 1, 0.93 * (1 - THREE.MathUtils.smoothstep(r, 0.35, 1))], i * 4)
+  }
+  disc.setAttribute('color', new THREE.BufferAttribute(col, 4))
+  const floor = new THREE.Mesh(disc, new THREE.MeshStandardMaterial({ color: '#121518', roughness: 0.95, vertexColors: true, transparent: true, envMapIntensity: 0 }))
   floor.rotation.x = -Math.PI / 2
   floor.receiveShadow = true
   scene.add(floor)
 
-  const sun = new THREE.DirectionalLight('#fffaf0', 2.75)
-  sun.castShadow = true
+  const key = new THREE.DirectionalLight('#fff4e6', 1.75)
+  key.castShadow = true
   const s = lite ? 1024 : 2048
-  sun.shadow.mapSize.set(s, s)
-  Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 24, bottom: -24, near: 1, far: 120 })
-  sun.shadow.bias = -0.0008
-  sun.shadow.normalBias = 0.05
-  sun.shadow.radius = 2.5
-  const amb = new THREE.HemisphereLight('#ffe7b8', '#ff9d2e', 1.25)
-  scene.add(sun, sun.target, amb)
-  const az = { v: 0 }
+  key.shadow.mapSize.set(s, s)
+  Object.assign(key.shadow.camera, { left: -24, right: 24, top: 22, bottom: -22, near: 1, far: 120 })
+  key.shadow.bias = -0.0008
+  key.shadow.normalBias = 0.05
+  key.shadow.radius = 3
+  const rim = new THREE.DirectionalLight('#9fc0ff', 1.3)
+  rim.position.set(-14, 16, -24)
+  // light falling out of the two doorways
+  const warm = new THREE.PointLight('#ff8f35', 30, 13, 1.9)
+  warm.position.set(harsh.door.x, step + harsh.door.h * 0.5, 0.6)
+  const cool = new THREE.PointLight('#4f9fff', 34, 14, 1.9)
+  cool.position.set(kumar.door.x, kumar.door.h * 0.5, 2.9)
+  scene.add(key, key.target, rim, warm, cool)
 
   return {
     scene, portals: [], harsh, kumar, step, width, letters: [...harsh.letters, ...kumar.letters],
-    setSun(azimuth, height) {
-      az.v = azimuth
-      sun.position.set(Math.sin(azimuth) * 46, height, Math.cos(azimuth) * 40)
-      sun.target.position.set(0, 2, 2)
+    setSun(a, h) {
+      key.position.set(Math.sin(a) * 46, h, Math.cos(a) * 40)
+      key.target.position.set(0, 3, 0)
     },
     update(t, dt) {
-      for (const l of this.letters) {
+      this.letters.forEach((l, i) => {
         const k = l.userData.spring
         k.v += ((k.t - k.a) * 90 - k.v * 9) * dt
         k.a += k.v * dt
         l.rotation.x = k.a
-      }
+        ;(i < 5 ? mh : mk).children[i % 5].rotation.x = k.a
+      })
     },
   }
 }
@@ -184,7 +208,7 @@ export function pondWorld({ loader, renderer, portrait, lite, nameMat }) {
   // the website, standing in the pond
   const site = texture(loader, 'mantraaq.webp', renderer)
   const ratio = 2430 / 1374
-  const sw = 10, sh = portrait ? 9.6 : 6.2
+  const sw = 10, sh = portrait ? 7.2 : 6.2
   site.repeat.set(1, sh / sw / ratio)
   const maxScroll = 1 - site.repeat.y
   const frameGeo = new RoundedBoxGeometry(sw + 0.24, sh + 0.24, 0.3, 4, 0.12)
@@ -277,7 +301,7 @@ export function pondWorld({ loader, renderer, portrait, lite, nameMat }) {
 
   let ri = 0
   return {
-    scene, portals: [], door, rip,
+    scene, portals: [], door, rip, slab: { w: sw, h: sh },
     ripple(x, z, t) { rip[ri].set(x, z, t); ri = (ri + 1) % 6 },
     update(t, dt, T) {
       water.material.uniforms.t.value = t
@@ -391,15 +415,15 @@ export function skyWorld({ loader, renderer, portrait, lite, nameMat }) {
   scene.add(door.group)
 
   return {
-    scene, portals: [], door,
+    scene, portals: [], door, slab: { w: sw, h: sh },
     update(t, dt, T) {
       uni.t.value = t
       const open = [THREE.MathUtils.smoothstep(T, 0.42, 0.56), THREE.MathUtils.smoothstep(T, 0.76, 0.88)]
       slabs.forEach(({ hinge, side }, i) => { hinge.rotation.y = side * open[i] * 1.75 + Math.sin(t * 0.5 + i) * 0.012 })
       for (const { c, i } of cards) {
         const a = i * 0.82 + t * 0.05 + T * 1.2
-        const r = (portrait ? 4.1 : 7.4) + (i % 3) * 0.7
-        c.position.set(Math.cos(a) * r, portrait ? Math.sin(a) * r * (Math.sin(a) > 0 ? 0.85 : 1.5) : Math.sin(a) * r * 0.68, -9 - i * 3.5)
+        const r = (portrait ? 5.9 : 7.4) + (i % 3) * 0.7
+        c.position.set(Math.cos(a) * r, Math.sin(a) * r * (portrait ? 0.95 : 0.68), -9 - i * 3.5)
         c.rotation.set(Math.sin(t * 0.5 + i) * 0.07, -Math.cos(a) * 0.34, Math.sin(t * 0.4 + i * 2) * 0.06)
       }
       for (let i = 0; i < N; i++) {

@@ -6,7 +6,7 @@
 <title>Harsh Kumar, full-stack developer in Bangalore</title>
 <meta name="description" content="Harsh Kumar is a full-stack software developer in Bangalore. He built mantraaq.com and argroupofinstitution.com, and the systems that run behind them.">
 <meta name="author" content="Harsh Kumar">
-<meta name="theme-color" content="#f6b221">
+<meta name="theme-color" content="#0d0f11">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Harsh Kumar, full-stack developer">
 <meta property="og:description" content="Websites for real businesses, and the systems that run behind them.">
@@ -21,11 +21,12 @@
 <canvas id="stage" aria-hidden="true"></canvas>
 <div id="curtain" aria-hidden="true"></div>
 
+<div class="probe" aria-hidden="true"></div>
 <header>
   <a class="me" href="#top">Harsh Kumar</a>
   <nav aria-label="Main">
-    <a href="#work">Work</a>
     <a href="#about">About</a>
+    <a href="#work">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -35,14 +36,17 @@
     <div class="pin">
       <h1 id="name">Harsh Kumar</h1>
       <div class="intro">
-        <p>I’m a full-stack developer in Bangalore. I build websites for real businesses, and the systems that run behind them.</p>
-        <p class="doors">Two of them are inside my name. Walk through the first A for <a href="#mantraaq">MantraAQ</a>, the second for <a href="#ar-group">AR&nbsp;Group</a>.</p>
+        <div>
+          <p class="role">Full-stack developer</p>
+          <p class="sub">I build MantraAQ’s online shop and the systems behind it. Based in Bangalore.</p>
+        </div>
+        <p class="doors"><a class="go" href="#mantraaq">See MantraAQ</a> <a class="go line" href="#ar-group">See AR Group</a></p>
       </div>
     </div>
   </section>
 
   <section id="mantraaq" class="world pond" aria-labelledby="mq-title">
-    <div class="beat" data-in=".13" data-out=".53"><div class="pin">
+    <div class="beat" data-in=".13" data-out=".52"><div class="pin">
       <div class="copy">
         <h2 id="mq-title">MantraAQ</h2>
         <p>An online shop for singhara, the water chestnut that grows on Bihar’s ponds. People buy atta, pasta and vermicelli here, made from what 200+ farmer families harvest.</p>
@@ -79,8 +83,43 @@
 
   <section class="bridge last" aria-hidden="true"></section>
 
-  <section id="work" aria-labelledby="work-title">
-    <h2 id="work-title">More work</h2>
+  <section id="about" class="read" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p class="lead">I started on the server side with Java and Spring Boot. Now I take a product from the database to the last tap on a phone.</p>
+
+    <h3>Experience</h3>
+    <ol class="jobs">
+      <li>
+        <p class="when">Aug 2025 to now</p>
+        <div><h4>Full-stack developer, MantraAQ</h4>
+        <p>I built mantraaq.com and keep it running: the storefront, PayU and cash-on-delivery checkout, the Node and PostgreSQL backend, and the React admin the team works from every day.</p></div>
+      </li>
+      <li>
+        <p class="when">Aug 2025 to Aug 2026</p>
+        <div><h4>Web developer, AR Group of Institution</h4>
+        <p>I designed and built argroupofinstitution.com: 20 colleges with their fees, search, side-by-side comparison, applications and an AI assistant.</p></div>
+      </li>
+    </ol>
+
+    <h3>Education</h3>
+    <ol class="jobs">
+      <li><p class="when">2024 to 2026</p><div><h4>Master of Computer Applications</h4><p>Lovely Professional University</p></div></li>
+      <li><p class="when">2023 to 2024</p><div><h4>Java full-stack training</h4><p>JSpiders, Marathahalli, Bangalore</p></div></li>
+      <li><p class="when">2019 to 2022</p><div><h4>Bachelor of Computer Applications</h4><p>IMPACT College, Patna</p></div></li>
+    </ol>
+
+    <h3>Tools</h3>
+    <ol class="jobs tools">
+      <li><p class="when">Server</p><p>Java, Spring Boot, Spring Security, Node.js, Express</p></li>
+      <li><p class="when">Data</p><p>PostgreSQL, MySQL, MongoDB, Redis, Prisma</p></li>
+      <li><p class="when">Browser</p><p>JavaScript, React, Next.js, three.js</p></li>
+      <li><p class="when">AI</p><p>Function calling, LangChain, Gemini, Groq</p></li>
+      <li><p class="when">Shipping</p><p>Git, Vercel, Render, AWS EC2</p></li>
+    </ol>
+  </section>
+
+  <section id="work" class="read" aria-labelledby="work-title">
+    <h2 id="work-title">More projects</h2>
     <ul class="list">
       <li><a href="https://github.com/Harsh-gitaccount/fizzix" target="_blank" rel="noopener"><span class="t">Fizzix</span><span class="d">Physics lessons you can touch. Launch a projectile, drag the angle, watch the equations answer. Next.js and three.js.</span></a></li>
       <li><a href="https://github.com/Harsh-gitaccount/talent-scout-agent" target="_blank" rel="noopener"><span class="t">Talent Scout</span><span class="d">Two AI agents act out a job negotiation to tell a recruiter who is truly interested. React, Node and Llama 3.1.</span></a></li>
@@ -92,33 +131,14 @@
     <p class="more"><a href="https://github.com/Harsh-gitaccount" target="_blank" rel="noopener">Everything else is on GitHub</a></p>
   </section>
 
-  <section id="about" aria-labelledby="about-title">
-    <h2 id="about-title" class="sr">About</h2>
-    <p class="lead">I started on the server side, with Java and Spring Boot. Then shops and colleges needed the whole thing, so I learned to build the whole thing.</p>
-    <div class="facts">
-      <dl>
-        <div><dt>2024–26</dt><dd>Master of Computer Applications<br><span>Lovely Professional University</span></dd></div>
-        <div><dt>2023–24</dt><dd>Java full-stack training<br><span>JSpiders, Marathahalli, Bangalore</span></dd></div>
-        <div><dt>2019–22</dt><dd>Bachelor of Computer Applications<br><span>IMPACT College, Patna</span></dd></div>
-      </dl>
-      <div class="tools">
-        <p><strong>On the server</strong> Java, Spring Boot, Spring Security, Node.js, Express</p>
-        <p><strong>For data</strong> PostgreSQL, MySQL, MongoDB, Redis, Prisma</p>
-        <p><strong>In the browser</strong> JavaScript, React, Next.js, three.js</p>
-        <p><strong>With models</strong> Function calling, LangChain, Gemini, Groq</p>
-        <p><strong>To ship</strong> Git, Vercel, Render, AWS EC2</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" aria-labelledby="contact-title">
+  <section id="contact" class="read" aria-labelledby="contact-title">
     <h2 id="contact-title">Tell me what you need built</h2>
     <div class="reach">
       <form id="form" action="https://formspree.io/f/mblkanvp" method="POST">
         <label>Your name<input name="name" autocomplete="name" required></label>
         <label>Your email<input name="email" type="email" autocomplete="email" required></label>
         <label class="wide">What are you building?<textarea name="message" rows="4" required></textarea></label>
-        <button type="submit">Send message</button>
+        <button class="go" type="submit">Send message</button>
         <p id="status" role="status"></p>
       </form>
       <ul class="links">
