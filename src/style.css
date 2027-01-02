@@ -47,7 +47,7 @@ nav a:hover, nav a[aria-current] { background-size: 100% 1px; }
 .pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: flex-end; padding: 0 var(--pad) clamp(1.5rem, 5vh, 3.2rem); }
 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.3rem 3rem; width: 100%; transition: opacity .3s; }
-.role { font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1; font-weight: 600; letter-spacing: -.015em; }
+.role { max-width: 15em; text-wrap: balance; font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1; font-weight: 600; letter-spacing: -.015em; }
 .sub { margin-top: .6rem; color: #c6cacd; max-width: 34ch; }
 .doors { display: flex; gap: .7rem; flex: none; }
 .gone { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s !important; }
@@ -87,6 +87,7 @@ h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: i
 .jobs li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 42rem); gap: .3rem 2rem; padding: 1.5rem 0 1.3rem; border-top: 1px solid var(--rule); }
 .jobs li:last-child { border-bottom: 1px solid var(--rule); }
 .jobs h4 + p { color: var(--soft); margin-top: .4rem; }
+.jobs .org { color: var(--text); margin-top: .1rem; } .jobs .org + p { color: var(--soft); margin-top: .5rem; }
 .when { color: var(--soft); }
 .tools li { padding: .85rem 0 .7rem; }
 
@@ -134,7 +135,7 @@ button[disabled] { opacity: .6; cursor: progress; }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .copy { max-width: 20rem; font-size: .9rem; line-height: 1.35; } .copy h2, .sky .copy h2 { font-size: 1.9rem; margin-bottom: .4rem; } .copy h3 { font-size: 1.4rem; }
-  .copy .go { padding: .6rem 1rem .5rem; margin-top: .7rem; } .role { font-size: 1.6rem; } .sub { display: none; }
+  .copy .go { padding: .6rem 1rem .5rem; margin-top: .7rem; } .role { max-width: 15em; text-wrap: balance; font-size: 1.6rem; } .sub { display: none; }
 }
 
 /* without WebGL the same page reads as a plain document */
