@@ -1,697 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Harsh Kumar - Software Developer Portfolio. Java Spring Boot Developer specializing in backend APIs and web applications.">
-    <meta name="keywords" content="software developer, java developer, spring boot, backend developer, portfolio">
-    <meta name="author" content="Harsh Kumar">
-    <meta property="og:title" content="Harsh Kumar - Software Developer">
-    <meta property="og:description" content="Software Developer specializing in Java Spring Boot applications">
-    <meta property="og:type" content="website">
-    <title>Harsh Kumar - Software Developer</title>
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Harsh Kumar, full-stack developer in Bangalore</title>
+<meta name="description" content="Harsh Kumar is a full-stack software developer in Bangalore. He built mantraaq.com and argroupofinstitution.com, and the systems that run behind them.">
+<meta name="author" content="Harsh Kumar">
+<meta name="theme-color" content="#f6b221">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Harsh Kumar, full-stack developer">
+<meta property="og:description" content="Websites for real businesses, and the systems that run behind them.">
+<meta property="og:image" content="https://my-portfolio-harsh-80.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Harsh Kumar","jobTitle":"Full-stack software developer","address":{"@type":"PostalAddress","addressLocality":"Bangalore","addressCountry":"IN"},"url":"https://my-portfolio-harsh-80.vercel.app/","sameAs":["https://github.com/Harsh-gitaccount","https://linkedin.com/in/harsh-kumar-543915285"]}</script>
 </head>
-<body>
-    <!-- Loading Screen -->
-    <div class="loader-container">
-        <div class="loader">
-            <div class="loader-text">HARSH KUMAR</div>
-            <div class="loader-progress">
-                <div class="loader-bar"></div>
-            </div>
-            <div class="loader-subtitle">Software Developer</div>
-        </div>
+<body data-world="name">
+<a class="skip" href="#work">Skip to the work</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="curtain" aria-hidden="true"></div>
+
+<header>
+  <a class="me" href="#top">Harsh Kumar</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="hero" aria-labelledby="name">
+    <div class="pin">
+      <h1 id="name">Harsh Kumar</h1>
+      <div class="intro">
+        <p>I’m a full-stack developer in Bangalore. I build websites for real businesses, and the systems that run behind them.</p>
+        <p class="doors">Two of them are inside my name. Walk through the first A for <a href="#mantraaq">MantraAQ</a>, the second for <a href="#ar-group">AR&nbsp;Group</a>.</p>
+      </div>
     </div>
+  </section>
 
-    <!-- Scroll Progress -->
-    <div class="scroll-progress">
-        <div class="progress-bar"></div>
+  <section id="mantraaq" class="world pond" aria-labelledby="mq-title">
+    <div class="beat" data-in=".13" data-out=".53"><div class="pin">
+      <div class="copy">
+        <h2 id="mq-title">MantraAQ</h2>
+        <p>An online shop for singhara, the water chestnut that grows on Bihar’s ponds. People buy atta, pasta and vermicelli here, made from what 200+ farmer families harvest.</p>
+        <a class="go" href="https://mantraaq.com" target="_blank" rel="noopener">Visit mantraaq.com</a>
+      </div>
+    </div></div>
+    <div class="beat" data-in=".64" data-out=".85"><div class="pin">
+      <div class="copy">
+        <h3>Everything past the Add button is custom</h3>
+        <p>Checkout with PayU and cash on delivery, coupons, GST invoices, order tracking and wishlists. The team runs it from a React admin with orders, customers and abandoned carts.</p>
+        <p class="stack">Node, Express, Prisma, PostgreSQL, React</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="bridge" aria-hidden="true"></section>
+
+  <section id="ar-group" class="world sky" aria-labelledby="ar-title">
+    <div class="beat" data-in=".12" data-out=".43"><div class="pin">
+      <div class="copy">
+        <h2 id="ar-title">AR Group of Institution</h2>
+        <p>An admission consultancy in Begusarai that does something rare: it publishes the full fee table of every college it works with.</p>
+        <a class="go" href="https://argroupofinstitution.com" target="_blank" rel="noopener">Visit argroupofinstitution.com</a>
+      </div>
+    </div></div>
+    <div class="beat" data-in=".54" data-out=".78"><div class="pin">
+      <div class="copy">
+        <h3>Twenty colleges, side by side</h3>
+        <p>Students filter by state, stream and loan eligibility, then compare fees before they apply. ARIA, the site’s assistant, answers from a written rulebook first and asks Gemini only when that runs out.</p>
+        <p class="stack">Hand-written JavaScript, WebGL, Vercel Functions, Gemini</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="bridge last" aria-hidden="true"></section>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">More work</h2>
+    <ul class="list">
+      <li><a href="https://github.com/Harsh-gitaccount/fizzix" target="_blank" rel="noopener"><span class="t">Fizzix</span><span class="d">Physics lessons you can touch. Launch a projectile, drag the angle, watch the equations answer. Next.js and three.js.</span></a></li>
+      <li><a href="https://github.com/Harsh-gitaccount/talent-scout-agent" target="_blank" rel="noopener"><span class="t">Talent Scout</span><span class="d">Two AI agents act out a job negotiation to tell a recruiter who is truly interested. React, Node and Llama 3.1.</span></a></li>
+      <li><a href="https://github.com/Harsh-gitaccount/LibreChat" target="_blank" rel="noopener"><span class="t">LibreChat</span><span class="d">Contacts the model can look up by itself, a search plugin, and MongoDB indexes that keep full-text search fast.</span></a></li>
+      <li><span class="row"><span class="t">ReachOut</span><span class="d">In progress. Voice campaigns that call customers through Twilio, queued with Bull and Redis, charted live.</span></span></li>
+      <li><a href="https://github.com/Harsh-gitaccount/mathviz3d" target="_blank" rel="noopener"><span class="t">MathViz 3D</span><span class="d">See why a sphere’s volume is four-thirds pi r cubed, one slice at a time. Installs on a phone.</span></a></li>
+      <li><a href="https://github.com/Harsh-gitaccount/ecommerce-api" target="_blank" rel="noopener"><span class="t">Shop API</span><span class="d">Products, carts, orders and roles behind JWT login. Java 17, Spring Boot and MySQL.</span></a></li>
+    </ul>
+    <p class="more"><a href="https://github.com/Harsh-gitaccount" target="_blank" rel="noopener">Everything else is on GitHub</a></p>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title" class="sr">About</h2>
+    <p class="lead">I started on the server side, with Java and Spring Boot. Then shops and colleges needed the whole thing, so I learned to build the whole thing.</p>
+    <div class="facts">
+      <dl>
+        <div><dt>2024–26</dt><dd>Master of Computer Applications<br><span>Lovely Professional University</span></dd></div>
+        <div><dt>2023–24</dt><dd>Java full-stack training<br><span>JSpiders, Marathahalli, Bangalore</span></dd></div>
+        <div><dt>2019–22</dt><dd>Bachelor of Computer Applications<br><span>IMPACT College, Patna</span></dd></div>
+      </dl>
+      <div class="tools">
+        <p><strong>On the server</strong> Java, Spring Boot, Spring Security, Node.js, Express</p>
+        <p><strong>For data</strong> PostgreSQL, MySQL, MongoDB, Redis, Prisma</p>
+        <p><strong>In the browser</strong> JavaScript, React, Next.js, three.js</p>
+        <p><strong>With models</strong> Function calling, LangChain, Gemini, Groq</p>
+        <p><strong>To ship</strong> Git, Vercel, Render, AWS EC2</p>
+      </div>
     </div>
+  </section>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">HK</span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-background">
-            <div class="floating-shapes">
-                <div class="shape shape-1"></div>
-                <div class="shape shape-2"></div>
-                <div class="shape shape-3"></div>
-                <div class="shape shape-4"></div>
-                <div class="shape shape-5"></div>
-            </div>
-        </div>
-        
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-name">
-                    <span class="name-line">HARSH</span>
-                    <span class="name-line">KUMAR</span>
-                </h1>
-                <div class="hero-tagline">
-                    <span class="tagline-text">Software Developer</span>
-                    <div class="tagline-underline"></div>
-                </div>
-                <p class="hero-description">
-                    Building scalable solutions across the full technology stack
-                </p>
-            </div>
-            <div class="hero-cta">
-                <a href="#projects" class="cta-button primary">
-                    <span>View My Work</span>
-                    <i class="fas fa-arrow-down"></i>
-                </a>
-                <a href="#contact" class="cta-button secondary">
-                    <span>Get In Touch</span>
-                    <i class="fas fa-paper-plane"></i>
-                </a>
-            </div>
-        </div>
-        
-        <div class="scroll-indicator">
-            <div class="scroll-text">Scroll</div>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-                <div class="section-subtitle">Developer Journey</div>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <div class="about-intro">
-                        <p>I'm a backend-focused software developer with a passion for building scalable, secure, and efficient systems. I enjoy working across technologies to solve real-world problems and bring ideas to life through clean architecture and thoughtful code.</p>
-                    </div>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="timeline-content">
-                                <h3>Backend Development</h3>
-                                <p>Specialized in Spring Boot, REST APIs, and microservices architecture</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="timeline-content">
-                                <h3>Database Design</h3>
-                                <p>Expert in MySQL database design and optimization</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="timeline-content">
-                                <h3>Security & Authentication</h3>
-                                <p>Implementing JWT authentication and Spring Security</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-visual">
-                    <div class="profile-card">
-                        <div class="profile-image">
-                            <div class="profile-placeholder">
-                                <i class="fas fa-user"></i>
-                            </div>
-                            <div class="profile-ring"></div>
-                        </div>
-                        <div class="profile-info">
-                            <h3>Harsh Kumar</h3>
-                            <p>Software Developer</p>
-                            <div class="profile-links">
-                                <a href="https://github.com/Harsh-gitaccount" target="_blank" class="profile-link" title="GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <a href="https://linkedin.com/in/harsh-kumar-543915285" target="_blank" class="profile-link" title="LinkedIn">
-                                    <i class="fab fa-linkedin"></i>
-                                </a>
-                                <a href="https://drive.google.com/file/d/1BLrktPTKQYsehoJ9MxbFKO6vWYOyVQfq/view?usp=sharing" target="_blank" class="profile-link" title="Resume">
-                                    <i class="fas fa-file-pdf"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Personal Interests -->
-            <div class="personal-content">
-                <div class="personal-interests">
-                    <h3 class="personal-title">Beyond Coding</h3>
-                    <div class="interests-grid">
-                        <div class="interest-item">
-                            <div class="interest-icon">
-                                <i class="fas fa-brain"></i>
-                            </div>
-                            <div class="interest-content">
-                                <h4>Learning New Skills</h4>
-                                <p>Always exploring cutting-edge technologies</p>
-                            </div>
-                        </div>
-                        <div class="interest-item">
-                            <div class="interest-icon">
-                                <i class="fas fa-music"></i>
-                            </div>
-                            <div class="interest-content">
-                                <h4>Listening Music</h4>
-                                <p>Music fuels my creativity and focus</p>
-                            </div>
-                        </div>
-                        <div class="interest-item">
-                            <div class="interest-icon">
-                                <i class="fas fa-plane"></i>
-                            </div>
-                            <div class="interest-content">
-                                <h4>Travelling</h4>
-                                <p>Exploring new places and cultures</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Education & Certifications</h2>
-                <div class="section-subtitle">Academic Journey</div>
-            </div>
-            <div class="education-timeline">
-                <div class="education-item">
-                    <div class="education-year">2024-2026</div>
-                    <div class="education-card">
-                        <div class="education-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div class="education-content">
-                            <h3>Master of Computer Applications (MCA)</h3>
-                            <h4>Lovely Professional University</h4>
-                            <p>Currently Pursuing • Advanced Computer Science</p>
-                            <div class="education-status">In Progress</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="education-item">
-                    <div class="education-year">2023</div>
-                    <div class="education-card">
-                        <div class="education-icon">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                        <div class="education-content">
-                            <h3>Java Full Stack Certification</h3>
-                            <h4>Professional Course</h4>
-                            <p>Comprehensive training in Java, Spring Boot, and modern web technologies</p>
-                            <div class="education-status completed">Completed</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="education-item">
-                    <div class="education-year">2019-2022</div>
-                    <div class="education-card">
-                        <div class="education-icon">
-                            <i class="fas fa-university"></i>
-                        </div>
-                        <div class="education-content">
-                            <h3>Bachelor of Computer Applications (BCA)</h3>
-                            <h4>IMPACT College, Patna</h4>
-                            <p>CGPA: 7.57 • Computer Science Fundamentals</p>
-                            <div class="education-status completed">Completed</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Statistics Section -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <div class="stat-number" data-count="4">0</div>
-                    <div class="stat-label">Projects Completed</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <div class="stat-number" data-count="8">0</div>
-                    <div class="stat-label">Technologies Mastered</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="stat-number" data-count="2">0</div>
-                    <div class="stat-label">Degrees & Certifications</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-icon">
-                        <i class="fas fa-calendar-alt"></i>
-                    </div>
-                    <div class="stat-number" data-count="6">0</div>
-                    <div class="stat-label">Years Learning</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <div class="section-subtitle">Latest Work</div>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card" data-project="1">
-                    <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/Harsh-gitaccount/MANTRAAQ-WEBSITE" target="_blank" class="project-btn" title="View GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <a href="https://mantraaq.com" target="_blank" class="project-btn" title="Live Website">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <button class="project-btn view-details" title="View Details">
-                                    <i class="fas fa-eye"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Mantraaq Website</h3>
-                        <p class="project-description">Modern, user-friendly business website with contemporary design, integrated contact form, and social media integration.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">HTML</span>
-                            <span class="tech-tag">CSS</span>
-                            <span class="tech-tag">JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="2">
-                    <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-shopping-cart"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/Harsh-gitaccount/ecommerce-api" target="_blank" class="project-btn" title="View GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <button class="project-btn view-details" title="View Details">
-                                    <i class="fas fa-eye"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Ecommerce API</h3>
-                        <p class="project-description">A secure and scalable backend API for an e-commerce platform with JWT authentication and Spring Security.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Java 17</span>
-                            <span class="tech-tag">Spring Boot</span>
-                            <span class="tech-tag">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="3">
-                    <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-store"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/Harsh-gitaccount/Online-Shopping-webapp" target="_blank" class="project-btn" title="View GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <button class="project-btn view-details" title="View Details">
-                                    <i class="fas fa-eye"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Online Shopping Webapp</h3>
-                        <p class="project-description">Full-stack e-commerce application with secure authentication, role-based access, and order management.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Spring MVC</span>
-                            <span class="tech-tag">JSP</span>
-                            <span class="tech-tag">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card" data-project="4">
-                    <div class="project-image">
-                        <div class="project-placeholder">
-                            <i class="fas fa-train"></i>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/Harsh-gitaccount/ticket-bud-api" target="_blank" class="project-btn" title="View GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <button class="project-btn view-details" title="View Details">
-                                    <i class="fas fa-eye"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Ticket Bud API</h3>
-                        <p class="project-description">Spring Boot application for train ticket booking with user management and seat allocation features.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Java 17</span>
-                            <span class="tech-tag">Spring Boot</span>
-                            <span class="tech-tag">MySQL</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Skills & Tools</h2>
-                <div class="section-subtitle">Technical Expertise</div>
-            </div>
-            <div class="skills-content">
-                <div class="skills-categories">
-                    <div class="skill-category">
-                        <h3 class="category-title">Backend Development</h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fab fa-java"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">Java</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="90"></div>
-                                        <span class="skill-percentage">90%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fas fa-leaf"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">Spring Boot</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="85"></div>
-                                        <span class="skill-percentage">85%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fas fa-shield-alt"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">Spring Security</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="80"></div>
-                                        <span class="skill-percentage">80%</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3 class="category-title">Database & Tools</h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fas fa-database"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">MySQL</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="85"></div>
-                                        <span class="skill-percentage">85%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fab fa-git-alt"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">Git</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="88"></div>
-                                        <span class="skill-percentage">88%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fas fa-cube"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">Maven</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="75"></div>
-                                        <span class="skill-percentage">75%</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h3 class="category-title">Frontend</h3>
-                        <div class="skills-list">
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fab fa-html5"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">HTML/CSS</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="90"></div>
-                                        <span class="skill-percentage">90%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fab fa-js"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">JavaScript</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="75"></div>
-                                        <span class="skill-percentage">75%</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="skill-icon">
-                                    <i class="fas fa-code"></i>
-                                </div>
-                                <div class="skill-info">
-                                    <div class="skill-name">JSP/JSTL</div>
-                                    <div class="skill-level">
-                                        <div class="skill-bar" data-level="70"></div>
-                                        <span class="skill-percentage">70%</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
-                <div class="section-subtitle">Let's Work Together</div>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>Email</h3>
-                            <p>harshbca065@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>LinkedIn</h3>
-                            <p>harsh-kumar-543915285</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h3>GitHub</h3>
-                            <p>Harsh-gitaccount</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="contact-form-container">
-                    <form class="contact-form" id="contactForm" action="https://formspree.io/f/mblkanvp" method="POST">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" required>
-                            <label for="name">Your Name</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="_replyto" required>
-                            <label for="email">Your Email</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" id="subject" name="subject" required>
-                            <label for="subject">Subject</label>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="message" name="message" required></textarea>
-                            <label for="message">Your Message</label>
-                        </div>
-                        <button type="submit" class="submit-btn" id="submitBtn">
-                            <span>Send Message</span>
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </form>
-                    
-                    <!-- Success Message -->
-                    <div class="form-message success-message" id="successMessage">
-                        <div class="message-icon">
-                            <i class="fas fa-check-circle"></i>
-                        </div>
-                        <h3>Message Sent Successfully!</h3>
-                        <p>Thank you for reaching out. I'll get back to you as soon as possible.</p>
-                    </div>
-                    
-                    <!-- Error Message -->
-                    <div class="form-message error-message" id="errorMessage">
-                        <div class="message-icon">
-                            <i class="fas fa-exclamation-circle"></i>
-                        </div>
-                        <h3>Oops! Something went wrong</h3>
-                        <p>Please try again or contact me directly at <a href="mailto:harshbca065@gmail.com">harshbca065@gmail.com</a></p>
-                        <button class="retry-btn" id="retryBtn">Try Again</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2024 Harsh Kumar. All rights reserved.</p>
-                    <p class="footer-subtext">Built with passion and modern web technologies</p>
-                </div>
-                <div class="footer-links">
-                    <a href="https://github.com/Harsh-gitaccount" target="_blank" title="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/harsh-kumar-543915285" target="_blank" title="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="mailto:harshbca065@gmail.com" title="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Project Modal -->
-    <div class="modal" id="projectModal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title"></h2>
-                <button class="modal-close" aria-label="Close modal">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="modal-description"></div>
-                <div class="modal-tech-section">
-                    <h4>Technologies Used</h4>
-                    <div class="modal-tech"></div>
-                </div>
-                <div class="modal-links-section">
-                    <h4>Project Links</h4>
-                    <div class="modal-links"></div>
-                </div>
-            </div>
-        </div>
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Tell me what you need built</h2>
+    <div class="reach">
+      <form id="form" action="https://formspree.io/f/mblkanvp" method="POST">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="wide">What are you building?<textarea name="message" rows="4" required></textarea></label>
+        <button type="submit">Send message</button>
+        <p id="status" role="status"></p>
+      </form>
+      <ul class="links">
+        <li><a href="mailto:harshbca065@gmail.com">harshbca065@gmail.com</a></li>
+        <li><a href="https://linkedin.com/in/harsh-kumar-543915285" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Harsh-gitaccount" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://drive.google.com/file/d/1BLrktPTKQYsehoJ9MxbFKO6vWYOyVQfq/view?usp=sharing" target="_blank" rel="noopener">Résumé</a></li>
+      </ul>
     </div>
-     <!-- Back to Top Button -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
-</button>
-
-    <script src="script.js"></script>
+  </section>
+  <section id="end" class="end" aria-hidden="true"></section>
+</main>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>
